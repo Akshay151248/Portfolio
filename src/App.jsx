@@ -9,54 +9,36 @@ import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 
 /**
- * Root application component.
- * Composes all sections in order with shared layout.
+ * Divider line between sections — uses CSS variable so it
+ * responds correctly to both light and dark themes.
  */
+function Divider() {
+  return (
+    <div className="max-w-5xl mx-auto px-6">
+      <div style={{ borderTop: '1px solid var(--color-border)' }} />
+    </div>
+  )
+}
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-bg text-text-primary">
-      {/* Fixed navigation */}
+    /* bg and text colours are driven by CSS vars set in index.css */
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text-primary)' }}>
       <Navbar />
-
-      {/* Main content */}
       <main>
         <Hero />
-
-        {/* Divider line */}
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="border-t border-border" />
-        </div>
-
+        <Divider />
         <About />
-
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="border-t border-border" />
-        </div>
-
+        <Divider />
         <Skills />
-
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="border-t border-border" />
-        </div>
-
+        <Divider />
         <Projects />
-
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="border-t border-border" />
-        </div>
-
+        <Divider />
         <Experience />
-
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="border-t border-border" />
-        </div>
-
+        <Divider />
         <Contact />
       </main>
-
       <Footer />
-
-      {/* Floating scroll-to-top */}
       <ScrollToTop />
     </div>
   )

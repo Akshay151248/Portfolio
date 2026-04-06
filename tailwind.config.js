@@ -13,23 +13,24 @@ export default {
       },
       colors: {
         bg: {
-          DEFAULT: '#0a0a0a',
-          secondary: '#111111',
-          card: '#161616',
+          DEFAULT: 'var(--color-bg)',
+          secondary: 'var(--color-bg-secondary)',
+          card: 'var(--color-bg-card)',
         },
         accent: {
-          DEFAULT: '#c8fa5f',
-          hover: '#d4fb7a',
+          DEFAULT: 'var(--color-accent)',
+          hover: 'var(--color-accent-hover)',
+          subtle: 'var(--color-accent-subtle)',
         },
         text: {
-          primary: '#f0f0f0',
-          secondary: '#888888',
-          muted: '#555555',
+          primary: 'var(--color-text-primary)',
+          secondary: 'var(--color-text-secondary)',
+          muted: 'var(--color-text-muted)',
         },
         border: {
-          DEFAULT: '#222222',
-          light: '#2e2e2e',
-        }
+          DEFAULT: 'var(--color-border)',
+          light: 'var(--color-border-light)',
+        },
       },
       animation: {
         'fade-up': 'fadeUp 0.6s ease forwards',
