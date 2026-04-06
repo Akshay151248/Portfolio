@@ -2,6 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── THEME CSS VARIABLES ──────────────────────────────────────────────────── */
+/* Light theme (default) */
+:root {
+  --color-bg: #f8fafc;
+  --color-bg-secondary: #f1f5f9;
+  --color-bg-card: #ffffff;
+
+  --color-accent: #0ea5e9;
+  --color-accent-hover: #0284c7;
+  --color-accent-subtle: rgba(14, 165, 233, 0.1);
+
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+
+  --color-border: #e2e8f0;
+  --color-border-light: #f1f5f9;
+
+  --scrollbar-bg: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-hover: #0ea5e9;
+
+  --selection-bg: rgba(14, 165, 233, 0.2);
+  --selection-color: #0284c7;
+}
+
+/* Dark theme */
+.dark {
+  --color-bg: #0a0a0a;
+  --color-bg-secondary: #111111;
+  --color-bg-card: #161616;
+
+  --color-accent: #c8fa5f;
+  --color-accent-hover: #d4fb7a;
+  --color-accent-subtle: rgba(200, 250, 95, 0.08);
+
+  --color-text-primary: #f0f0f0;
+  --color-text-secondary: #888888;
+  --color-text-muted: #555555;
+
+  --color-border: #222222;
+  --color-border-light: #2e2e2e;
+
+  --scrollbar-bg: #0a0a0a;
+  --scrollbar-thumb: #333333;
+  --scrollbar-hover: #c8fa5f;
+
+  --selection-bg: rgba(200, 250, 95, 0.2);
+  --selection-color: #c8fa5f;
+}
+
+/* ─── BASE STYLES ─────────────────────────────────────────────────────────── */
 @layer base {
   * {
     box-sizing: border-box;
@@ -14,45 +66,70 @@
   }
 
   body {
-    background-color: #0a0a0a;
-    color: #f0f0f0;
-    font-family: 'DM Sans', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: "DM Sans", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
+  /* Global theme transition — every element fades smoothly on toggle */
+  *,
+  *::before,
+  *::after {
+    transition-property:
+      background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 250ms;
+    transition-timing-function: ease;
+  }
+
   ::selection {
-    background-color: #c8fa5f;
-    color: #0a0a0a;
+    background-color: var(--selection-bg);
+    color: var(--selection-color);
   }
 
   ::-webkit-scrollbar {
     width: 4px;
   }
   ::-webkit-scrollbar-track {
-    background: #0a0a0a;
+    background: var(--scrollbar-bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: #333;
+    background: var(--scrollbar-thumb);
     border-radius: 2px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #c8fa5f;
+    background: var(--scrollbar-hover);
   }
 }
 
 @layer utilities {
-  .animate-delay-100 { animation-delay: 100ms; }
-  .animate-delay-200 { animation-delay: 200ms; }
-  .animate-delay-300 { animation-delay: 300ms; }
-  .animate-delay-400 { animation-delay: 400ms; }
-  .animate-delay-500 { animation-delay: 500ms; }
-  .animate-delay-600 { animation-delay: 600ms; }
-  .animate-delay-700 { animation-delay: 700ms; }
-  .animate-delay-800 { animation-delay: 800ms; }
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
 
-  .opacity-0-init {
+  .fade-up {
     opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease !important;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

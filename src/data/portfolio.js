@@ -6,8 +6,8 @@ export const personal = {
   location: 'Hyderabad, India',
   email: 'akshay151248@gmail.com',
   phone: '+91 7036006307',
-  linkedin: 'https://linkedin.com/in/akshay-boyaa8b724151',
-  github: 'https://github.com/',
+  linkedin: 'https://www.linkedin.com/in/akshay-boya-a8b724151/',
+  github: 'https://github.com/Akshay151248?tab=repositories',
   summary:
     'Frontend Developer with 4+ years of experience delivering high-performance OTT applications across React.js, React Native, and Lightning JS — deployed to Smart TVs, Set-Top Boxes, mobile, and web. Deep expertise in TypeScript, Redux Toolkit, REST API integration, and cross-device UI optimisation. Track record of architecting scalable component systems, integrating analytics pipelines, and boosting streaming performance across low-end and high-end device categories.',
 }
